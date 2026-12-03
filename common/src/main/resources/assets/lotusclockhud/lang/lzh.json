@@ -1,0 +1,21 @@
+{
+  "key.category.lotusclockhud.category": "蓮華時計",
+  "keys.lotusclockhud.category": "蓮華時計",
+  "keys.lotusclockhud.toggle": "啟閉時計",
+  "lotusclockhud.daycount": "第 %d 日",
+  "lotusclockhud.configuration.title": "蓮華時計之設",
+  "lotusclockhud.configuration.section.lotusclockhud.client.toml": "蓮華時計之設",
+  "lotusclockhud.configuration.section.lotusclockhud.client.toml.title": "蓮華時計之設",
+  "lotusclockhud.configuration.showDayCount": "示日數",
+  "lotusclockhud.configuration.showDayCount.tooltip": "於每日之始示日數",
+  "lotusclockhud.configuration.centeredClock": "時計居中",
+  "lotusclockhud.configuration.centeredClock.tooltip": "若啟(true)，則略去 xCoord，常置時計於屏之中",
+  "lotusclockhud.configuration.xCoord": "橫座標",
+  "lotusclockhud.configuration.xCoord.tooltip": "時計起始之橫座標",
+  "lotusclockhud.configuration.yCoord": "縱座標",
+  "lotusclockhud.configuration.yCoord.tooltip": "時計起始之縱座標",
+  "lotusclockhud.configuration.scale": "尺度",
+  "lotusclockhud.configuration.scale.tooltip": "時計之尺度",
+  "lotusclockhud.configuration.hideInDebug": "調試時隱",
+  "lotusclockhud.configuration.hideInDebug.tooltip": "調試屏啟時藏時計"
+}

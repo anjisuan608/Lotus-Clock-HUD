@@ -1,0 +1,46 @@
+plugins {
+    alias(libs.plugins.loom)
+}
+
+base {
+    archivesName = "${mod_id}-fabric"
+}
+
+repositories {
+    maven {
+        name = 'TerraformersMC'
+        url = 'https://maven.terraformersmc.com/'
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${rootProject.ext.mcVersion}"
+    implementation "net.fabricmc:fabric-loader:${rootProject.ext.fabricLoaderVersion}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.ext.fabricApiVersion}"
+    compileOnly "com.terraformersmc:modmenu:21.0.2"
+}
+
+loom {
+    runs {
+        client {
+            client()
+            setConfigName("Fabric Client")
+            ideConfigGenerated(true)
+            runDir("run/client")
+            property 'fabric.log.level', 'debug'
+        }
+        server {
+            server()
+            setConfigName("Fabric Server")
+            ideConfigGenerated(true)
+            runDir("run/server")
+            property 'fabric.log.level', 'debug'
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}

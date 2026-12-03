@@ -1,0 +1,144 @@
+plugins {
+    alias(libs.plugins.moddevgradle) apply false
+    alias(libs.plugins.forgegradle) apply false
+    alias(libs.plugins.loom) apply false
+}
+
+def targetMc = project.findProperty('target.version') ?: '26.2'
+def resolvedMcVersion = project.findProperty("minecraft.${targetMc}.version") ?: libs.versions.minecraft.get()
+def resolvedNeoForgeVersion = project.findProperty("neoforge.${targetMc}.version") ?: libs.versions.neoForge.get()
+def resolvedNeoFormVersion = project.findProperty("neoform.${targetMc}.version") ?: libs.versions.neoForm.get()
+def resolvedForgeVersion = project.findProperty("forge.${targetMc}.version") ?: libs.versions.forge.get()
+def resolvedFabricLoaderVersion = project.findProperty("fabric_loader.${targetMc}.version") ?: libs.versions.fabricLoader.get()
+def resolvedFabricApiVersion = project.findProperty("fabric_api.${targetMc}.version") ?: libs.versions.fabricApi.get()
+
+def year2 = new java.text.SimpleDateFormat('yy').format(new Date())
+def isCi = System.getenv('GITHUB_ACTIONS') == 'true'
+def ghEvent = System.getenv('GITHUB_EVENT_NAME') ?: ''
+def ghRefType = System.getenv('GITHUB_REF_TYPE') ?: ''
+def ghRefName = System.getenv('GITHUB_REF_NAME') ?: ''
+def ghSha = (System.getenv('BUILD_SHA') ?: System.getenv('GITHUB_SHA') ?: '').take(7)
+
+def resolvedModVersion
+if (isCi) {
+    if (ghRefType == 'tag' && ghRefName) {
+        resolvedModVersion = "${year2}-${ghRefName.replaceFirst(/^v/, '')}"
+    } else if (ghEvent == 'pull_request' && ghSha) {
+        resolvedModVersion = "${year2}-pr-${ghSha}"
+    } else if (ghSha) {
+        resolvedModVersion = "${year2}-dev-${ghSha}"
+    } else {
+        resolvedModVersion = "${year2}-SNAPSHOT"
+    }
+} else {
+    resolvedModVersion = "${year2}-SNAPSHOT"
+}
+
+ext {
+    mcVersion = resolvedMcVersion
+    computedModVersion = resolvedModVersion
+    neoForgeVersion = resolvedNeoForgeVersion
+    neoFormVersion = resolvedNeoFormVersion
+    forgeVersion = resolvedForgeVersion
+    fabricLoaderVersion = resolvedFabricLoaderVersion
+    fabricApiVersion = resolvedFabricApiVersion
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+    apply plugin: 'idea'
+
+    group = mod_group
+    version = resolvedModVersion
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
+        withSourcesJar()
+    }
+
+    repositories {
+        mavenCentral()
+        maven {
+            name = 'NeoForged'
+            url = 'https://maven.neoforged.net/releases'
+        }
+        maven {
+            name = 'MinecraftForge'
+            url = 'https://maven.minecraftforge.net/'
+        }
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        maven {
+            name = 'Sponge'
+            url = 'https://repo.spongepowered.org/repository/maven-public'
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release.set(25)
+    }
+
+    processResources {
+        def expandProps = [
+                minecraft_version            : resolvedMcVersion,
+                minecraft_version_range      : minecraft_version_range,
+                neoforge_version             : resolvedNeoForgeVersion,
+                neoforge_version_range       : neoforge_version_range,
+                neoforge_loader_version_range: neoforge_loader_version_range,
+                forge_version                : resolvedForgeVersion,
+                forge_version_range          : forge_version_range,
+                forge_loader_version_range   : forge_loader_version_range,
+                fabric_loader_version        : resolvedFabricLoaderVersion,
+                fabric_api_version           : resolvedFabricApiVersion,
+                mod_id                       : mod_id,
+                mod_name                     : mod_name,
+                mod_version                  : resolvedModVersion,
+                mod_license                  : mod_license,
+                mod_authors                  : mod_authors,
+                mod_contributors             : mod_contributors,
+                mod_description              : mod_description
+        ]
+
+        def jsonExpandProps = expandProps.collectEntries { key, value ->
+            [(key): value instanceof String ? value.replace("\n", "\\\\n") : value]
+        }
+
+        filesMatching(['META-INF/mods.toml', 'META-INF/neoforge.mods.toml']) {
+            expand expandProps
+        }
+
+        filesMatching(['fabric.mod.json', '*.mixins.json', 'pack.mcmeta']) {
+            expand jsonExpandProps
+        }
+
+        inputs.properties(expandProps)
+    }
+
+    if (project.name != 'common') {
+        dependencies {
+            compileOnly(project(':common'))
+        }
+
+        tasks.named('compileJava') {
+            source(project(':common').sourceSets.main.allSource)
+        }
+
+        processResources {
+            from project(':common').sourceSets.main.resources
+        }
+    }
+
+    tasks.withType(GenerateModuleMetadata) {
+        enabled = false
+    }
+
+    tasks.withType(Test).configureEach {
+        failOnNoDiscoveredTests = false
+    }
+}

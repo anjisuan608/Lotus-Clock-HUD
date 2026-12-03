@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "${mod_authors}"
+  ],
+  "contributors": [
+    "${mod_contributors}"
+  ],
+  "license": "${mod_license}",
+  "icon": "assets/${mod_id}/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "org.anjisuan608.clockhud.fabric.ClockHUDFabric"
+    ],
+    "modmenu": [
+      "org.anjisuan608.clockhud.fabric.ModMenuImpl"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": ">=26.1 <26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

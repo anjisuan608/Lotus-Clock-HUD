@@ -1,0 +1,39 @@
+plugins {
+    alias(libs.plugins.forgegradle)
+}
+
+base {
+    archivesName = "${mod_id}-forge"
+}
+
+minecraft {
+    mappings channel: 'official', version: rootProject.ext.mcVersion
+
+    runs {
+        configureEach {
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            systemProperty 'forge.logging.console.level', 'debug'
+        }
+
+        register('client') {
+            workingDir = layout.projectDirectory.dir('run/client')
+        }
+
+        register('server') {
+            workingDir = layout.projectDirectory.dir('run/server')
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${rootProject.ext.mcVersion}-${rootProject.ext.forgeVersion}")
+}

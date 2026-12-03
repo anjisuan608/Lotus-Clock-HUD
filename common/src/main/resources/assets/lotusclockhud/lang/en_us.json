@@ -1,0 +1,21 @@
+{
+  "key.category.lotusclockhud.category": "Lotus Clock HUD",
+  "keys.lotusclockhud.category": "Lotus Clock HUD",
+  "keys.lotusclockhud.toggle": "Toggle Clock",
+  "lotusclockhud.daycount": "Day: %d",
+  "lotusclockhud.configuration.title": "Lotus Clock HUD Configs",
+  "lotusclockhud.configuration.section.lotusclockhud.client.toml": "Lotus Clock HUD Configs",
+  "lotusclockhud.configuration.section.lotusclockhud.client.toml.title": "Lotus Clock HUD Configs",
+  "lotusclockhud.configuration.showDayCount": "Show Day Count",
+  "lotusclockhud.configuration.showDayCount.tooltip": "Display the day count at the beginning of each day",
+  "lotusclockhud.configuration.centeredClock": "Center Clock",
+  "lotusclockhud.configuration.centeredClock.tooltip": "If true, ignore xCoord and always lock the clock to the center of the screen",
+  "lotusclockhud.configuration.xCoord": "X Coordinate",
+  "lotusclockhud.configuration.xCoord.tooltip": "Starting x coordinate of the clock",
+  "lotusclockhud.configuration.yCoord": "Y Coordinate",
+  "lotusclockhud.configuration.yCoord.tooltip": "Starting y coordinate of the clock",
+  "lotusclockhud.configuration.scale": "Scale",
+  "lotusclockhud.configuration.scale.tooltip": "Scale of the clock",
+  "lotusclockhud.configuration.hideInDebug": "Hide in Debug",
+  "lotusclockhud.configuration.hideInDebug.tooltip": "Hide the clock HUD while the F3 debug screen is open"
+}

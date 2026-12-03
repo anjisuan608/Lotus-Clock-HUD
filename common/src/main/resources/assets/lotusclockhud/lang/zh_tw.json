@@ -1,0 +1,21 @@
+{
+  "key.category.lotusclockhud.category": "蓮花時間HUD",
+  "keys.lotusclockhud.category": "蓮花時間HUD",
+  "keys.lotusclockhud.toggle": "切換時鐘",
+  "lotusclockhud.daycount": "第 %d 天",
+  "lotusclockhud.configuration.title": "蓮花時間HUD 設定",
+  "lotusclockhud.configuration.section.lotusclockhud.client.toml": "蓮花時間HUD 設定",
+  "lotusclockhud.configuration.section.lotusclockhud.client.toml.title": "蓮花時間HUD 設定",
+  "lotusclockhud.configuration.showDayCount": "顯示天數",
+  "lotusclockhud.configuration.showDayCount.tooltip": "在每天開始時顯示天數",
+  "lotusclockhud.configuration.centeredClock": "時鐘置中",
+  "lotusclockhud.configuration.centeredClock.tooltip": "若開啟(true)，忽略 xCoord，始終將時鐘鎖定在螢幕中央",
+  "lotusclockhud.configuration.xCoord": "X 座標",
+  "lotusclockhud.configuration.xCoord.tooltip": "時鐘的起始 X 座標",
+  "lotusclockhud.configuration.yCoord": "Y 座標",
+  "lotusclockhud.configuration.yCoord.tooltip": "時鐘的起始 Y 座標",
+  "lotusclockhud.configuration.scale": "縮放",
+  "lotusclockhud.configuration.scale.tooltip": "時鐘的縮放比例",
+  "lotusclockhud.configuration.hideInDebug": "調試介面隱藏",
+  "lotusclockhud.configuration.hideInDebug.tooltip": "F3 調試介面開啟時隱藏時鐘 HUD"
+}

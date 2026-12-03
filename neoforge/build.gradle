@@ -1,0 +1,36 @@
+plugins {
+    alias(libs.plugins.moddevgradle)
+}
+
+base {
+    archivesName = "${mod_id}-neoforge"
+}
+
+neoForge {
+    version = rootProject.ext.neoForgeVersion
+
+    runs {
+        configureEach {
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+
+        client {
+            client()
+            gameDirectory = file('run/client')
+        }
+
+        server {
+            server()
+            gameDirectory = file('run/server')
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
