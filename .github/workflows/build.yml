@@ -41,8 +41,26 @@ jobs:
           find fabric/build/libs forge/build/libs neoforge/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' -exec cp {} build/ci-artifacts/ \;
           ls -la build/ci-artifacts
 
-      - name: Upload mod artifacts
+      - name: Upload all mod artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: lotusclockhud-mods
+          name: lotusclockhud-all
           path: build/ci-artifacts/*.jar
+
+      - name: Upload Fabric artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lotusclockhud-fabric
+          path: build/ci-artifacts/lotusclockhud-fabric-*.jar
+
+      - name: Upload Forge artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lotusclockhud-forge
+          path: build/ci-artifacts/lotusclockhud-forge-*.jar
+
+      - name: Upload NeoForge artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lotusclockhud-neoforge
+          path: build/ci-artifacts/lotusclockhud-neoforge-*.jar
