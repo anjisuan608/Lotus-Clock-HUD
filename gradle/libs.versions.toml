@@ -1,17 +1,18 @@
 [versions]
-minecraft = "26.3"
-neoForge = "26.3.0.119"
-neoForm = "26.3-1"
-forge = "66.1.9"
-fabricLoader = "0.19.3"
-fabricApi = "0.161.0+26.3"
+minecraft = "26.4"
+neoForge = "26.4.0.9-beta"
+neoForm = "26.4-1"
+forge = "67.0.0"
+fabricLoader = "0.20.1"
+fabricApi = "0.169.3+26.4"
+modMenu = "22.0.0-rc.1"
 mixin = "0.8.5"
 mixinExtras = "0.3.5"
 
 [plugins]
 moddevgradle = { id = "net.neoforged.moddev", version = "2.0.149" }
 forgegradle = { id = "net.minecraftforge.gradle", version = "[7.0.17,8)" }
-loom = { id = "net.fabricmc.fabric-loom", version = "1.17-SNAPSHOT" }
+loom = { id = "net.fabricmc.fabric-loom", version = "1.19-SNAPSHOT" }
 
 [libraries]
 minecraft = { module = "net.minecraft:minecraft", version.ref = "minecraft" }

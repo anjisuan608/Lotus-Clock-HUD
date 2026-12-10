@@ -2,12 +2,15 @@ package org.anjisuan608.clockhud.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import org.anjisuan608.clockhud.ClockHUDMod;
+
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
 
 /**
  * Native client configuration screen for Lotus Clock HUD (shared across platforms).
@@ -16,6 +19,12 @@ public class LotusConfigScreen extends Screen {
     private static final int FIELD_WIDTH = 150;
     private static final int ROW_HEIGHT = 24;
     private static final int WIDGET_HEIGHT = 20;
+
+    // 26.4 changed Screen.extractRenderState from 4 args to 1 arg; keep both for 26.1-26.4 binary compatibility.
+    private static final MethodHandle SUPER_EXTRACT_1 = findSuperExtract(
+            MethodType.methodType(void.class, GuiGraphicsExtractor.class));
+    private static final MethodHandle SUPER_EXTRACT_4 = findSuperExtract(
+            MethodType.methodType(void.class, GuiGraphicsExtractor.class, int.class, int.class, float.class));
 
     private final Screen parent;
     private final Runnable onSave;
@@ -44,24 +53,27 @@ public class LotusConfigScreen extends Screen {
         int buttonWidth = 220;
 
         this.addRenderableWidget(
-                CycleButton.onOffBuilder(this.showDayCount)
-                        .create(centerX - buttonWidth / 2, startY, buttonWidth, WIDGET_HEIGHT,
-                                Component.translatable(ClockHUDMod.MOD_ID + ".configuration.showDayCount"),
-                                (btn, val) -> this.showDayCount = val)
+                ClientCompat.createOnOffCycleButton(
+                        centerX - buttonWidth / 2, startY, buttonWidth, WIDGET_HEIGHT,
+                        Component.translatable(ClockHUDMod.MOD_ID + ".configuration.showDayCount"),
+                        this.showDayCount,
+                        val -> this.showDayCount = val)
         );
 
         this.addRenderableWidget(
-                CycleButton.onOffBuilder(this.centeredClock)
-                        .create(centerX - buttonWidth / 2, startY + ROW_HEIGHT, buttonWidth, WIDGET_HEIGHT,
-                                Component.translatable(ClockHUDMod.MOD_ID + ".configuration.centeredClock"),
-                                (btn, val) -> this.centeredClock = val)
+                ClientCompat.createOnOffCycleButton(
+                        centerX - buttonWidth / 2, startY + ROW_HEIGHT, buttonWidth, WIDGET_HEIGHT,
+                        Component.translatable(ClockHUDMod.MOD_ID + ".configuration.centeredClock"),
+                        this.centeredClock,
+                        val -> this.centeredClock = val)
         );
 
         this.addRenderableWidget(
-                CycleButton.onOffBuilder(this.hideInDebug)
-                        .create(centerX - buttonWidth / 2, startY + ROW_HEIGHT * 2, buttonWidth, WIDGET_HEIGHT,
-                                Component.translatable(ClockHUDMod.MOD_ID + ".configuration.hideInDebug"),
-                                (btn, val) -> this.hideInDebug = val)
+                ClientCompat.createOnOffCycleButton(
+                        centerX - buttonWidth / 2, startY + ROW_HEIGHT * 2, buttonWidth, WIDGET_HEIGHT,
+                        Component.translatable(ClockHUDMod.MOD_ID + ".configuration.hideInDebug"),
+                        this.hideInDebug,
+                        val -> this.hideInDebug = val)
         );
 
         int fieldX = centerX + 10;
@@ -109,14 +121,35 @@ public class LotusConfigScreen extends Screen {
 
     @Override
     public void onClose() {
-        if (this.minecraft != null && this.minecraft.gui != null) {
-            this.minecraft.gui.setScreen(this.parent);
-        }
+        ClientCompat.setScreen(this.minecraft, this.parent);
     }
 
-    @Override
+    // MC 26.4+ entry point
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        if (SUPER_EXTRACT_1 != null) {
+            try {
+                SUPER_EXTRACT_1.invokeExact(this, guiGraphics);
+            } catch (Throwable t) {
+                throw new RuntimeException("Failed to invoke Screen.extractRenderState(GuiGraphicsExtractor)", t);
+            }
+        }
+        renderLabels(guiGraphics);
+    }
+
+    // MC 26.1 - 26.3 entry point
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        if (SUPER_EXTRACT_4 != null) {
+            try {
+                SUPER_EXTRACT_4.invokeExact(this, guiGraphics, mouseX, mouseY, partialTick);
+            } catch (Throwable t) {
+                throw new RuntimeException(
+                        "Failed to invoke Screen.extractRenderState(GuiGraphicsExtractor, int, int, float)", t);
+            }
+        }
+        renderLabels(guiGraphics);
+    }
+
+    private void renderLabels(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 16, 0xFFFFFFFF);
 
         int labelRightX = this.width / 2;
@@ -124,6 +157,15 @@ public class LotusConfigScreen extends Screen {
         drawRightAlignedLabel(guiGraphics, ClockHUDMod.MOD_ID + ".configuration.xCoord", labelRightX, startY);
         drawRightAlignedLabel(guiGraphics, ClockHUDMod.MOD_ID + ".configuration.yCoord", labelRightX, startY + ROW_HEIGHT);
         drawRightAlignedLabel(guiGraphics, ClockHUDMod.MOD_ID + ".configuration.scale", labelRightX, startY + ROW_HEIGHT * 2);
+    }
+
+    private static MethodHandle findSuperExtract(MethodType type) {
+        try {
+            return MethodHandles.lookup().findSpecial(
+                    Screen.class, "extractRenderState", type, LotusConfigScreen.class);
+        } catch (NoSuchMethodException | IllegalAccessException e) {
+            return null;
+        }
     }
 
     private void drawRightAlignedLabel(GuiGraphicsExtractor guiGraphics, String key, int rightX, int y) {

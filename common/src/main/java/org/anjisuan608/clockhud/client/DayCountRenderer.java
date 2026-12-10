@@ -34,7 +34,7 @@ public class DayCountRenderer {
      * @param guiGraphics the GUI graphics context
      */
     public void render(GuiGraphicsExtractor guiGraphics) {
-        if (mc.gui.hud.isHidden()) {
+        if (ClientCompat.isHudHidden(mc)) {
             return;
         }
 

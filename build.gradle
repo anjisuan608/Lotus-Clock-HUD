@@ -11,6 +11,7 @@ def resolvedNeoFormVersion = project.findProperty("neoform.${targetMc}.version")
 def resolvedForgeVersion = project.findProperty("forge.${targetMc}.version") ?: libs.versions.forge.get()
 def resolvedFabricLoaderVersion = project.findProperty("fabric_loader.${targetMc}.version") ?: libs.versions.fabricLoader.get()
 def resolvedFabricApiVersion = project.findProperty("fabric_api.${targetMc}.version") ?: libs.versions.fabricApi.get()
+def resolvedModMenuVersion = project.findProperty("modmenu.${targetMc}.version") ?: libs.versions.modMenu.get()
 
 def year2 = new java.text.SimpleDateFormat('yy').format(new Date())
 def isCi = System.getenv('GITHUB_ACTIONS') == 'true'
@@ -42,6 +43,7 @@ ext {
     forgeVersion = resolvedForgeVersion
     fabricLoaderVersion = resolvedFabricLoaderVersion
     fabricApiVersion = resolvedFabricApiVersion
+    modMenuVersion = resolvedModMenuVersion
 }
 
 subprojects {

@@ -30,7 +30,7 @@ public class ClockRenderer {
      * @param guiGraphics the GUI graphics context
      */
     public void render(GuiGraphicsExtractor guiGraphics) {
-        if (!HudConfig.guiActive || mc.gui.hud.isHidden()) {
+        if (!HudConfig.guiActive || ClientCompat.isHudHidden(mc)) {
             return;
         }
         if (HudConfig.hideInDebug && mc.getDebugOverlay().showDebugScreen()) {
