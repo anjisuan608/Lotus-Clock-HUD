@@ -13,6 +13,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -64,3 +66,18 @@ jobs:
         with:
           name: lotusclockhud-neoforge
           path: build/ci-artifacts/lotusclockhud-neoforge-*.jar
+
+      - name: Prepare Release title
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          YY=$(date +%y)
+          CLEAN_TAG=${GITHUB_REF_NAME#v}
+          echo "RELEASE_TITLE=Lotus Clock HUD - v${YY}-${CLEAN_TAG}" >> "$GITHUB_ENV"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ env.RELEASE_TITLE }}
+          generate_release_notes: true
+          files: build/ci-artifacts/*.jar

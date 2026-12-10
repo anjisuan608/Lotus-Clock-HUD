@@ -233,6 +233,7 @@ def targetMc = project.findProperty('target.version') ?: '26.3'
 - **触发条件**: `push`（所有分支与 Tag）、`pull_request`
 - **构建环境**: `ubuntu-latest`，JDK 25（Temurin），通过 `gradle/actions/setup-gradle@v4` 生成标准 Gradle 构建汇总（CI Summary）
 - **产物上传**: 收集 `fabric`、`forge`、`neoforge` 的主模组 JAR（排除 `*-sources.jar` 与 `*-javadoc.jar`），汇总上传为 `lotusclockhud-all`，并分别上传 `lotusclockhud-fabric`、`lotusclockhud-forge`、`lotusclockhud-neoforge` 三个独立产物
+- **自动发布 Release**: 推送 Tag 时自动创建 GitHub Release（标题格式 `Lotus Clock HUD - v<yy>-<去除开头 v 的 tag>`），附带 3 个平台 JAR 并使用 GitHub 自动生成的 Release Notes
 
 ### 动态版本号规则
 
