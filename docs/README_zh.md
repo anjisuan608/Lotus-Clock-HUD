@@ -1,8 +1,9 @@
-# Lotus-Clock-HUD
-
-[English](README.md) | **简体中文** | [繁體中文](README_zh_Hant.md)
-
-一个多平台（Fabric、Forge、NeoForge）、跨版本的纯客户端 Minecraft 时钟 HUD 模组。
+<div align="center">
+  <img src="images/icon-256x256.png" alt="Lotus-Clock-HUD" width="128" height="128" />
+  <h1>Lotus Clock HUD</h1>
+  <p><a href="README.md">English</a> | <strong>简体中文</strong> | <a href="README_zh_Hant.md">繁體中文</a></p>
+  <p>一个多平台（Fabric、Forge、NeoForge）、跨版本的纯客户端 Minecraft 时钟 HUD 模组。</p>
+</div>
 
 ## 构建
 
@@ -62,4 +63,5 @@
 
 ## 许可证
 
-本项目采用 **GNU 宽通用公共许可证第 3 版或更高版本（LGPL-3.0-or-later）** 开源，完整条款请参阅 [LICENSE](../LICENSE)。
+- **源代码**：依据 **GNU 宽通用公共许可证第 3 版或更高版本（LGPL-3.0-or-later）** 授权，完整条款请参阅 [LICENSE](../LICENSE)。
+- **文档与视觉资源**（不含源自第三方项目的作品）：依据 [知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/) 授权。

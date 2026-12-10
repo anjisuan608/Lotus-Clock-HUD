@@ -1,8 +1,9 @@
-# Lotus-Clock-HUD
-
-**English** | [简体中文](README_zh.md) | [繁體中文](README_zh_Hant.md)
-
-A multi-platform (Fabric, Forge, NeoForge) and cross-version client-side Minecraft clock HUD mod.
+<div align="center">
+  <img src="images/icon-256x256.png" alt="Lotus-Clock-HUD" width="128" height="128" />
+  <h1>Lotus Clock HUD</h1>
+  <p><strong>English</strong> | <a href="README_zh.md">简体中文</a> | <a href="README_zh_Hant.md">繁體中文</a></p>
+  <p>A multi-platform (Fabric, Forge, NeoForge) and cross-version client-side Minecraft clock HUD mod.</p>
+</div>
 
 ## Build
 
@@ -62,4 +63,5 @@ This project is based on and references the following third-party works (see [NO
 
 ## License
 
-This project is licensed under the **GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later)**. See [LICENSE](../LICENSE) for the full license text.
+- **Source Code**: Licensed under the **GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later)**. See [LICENSE](../LICENSE) for the full text.
+- **Documentation & Visual Assets** (excluding third-party works): Licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/).
