@@ -1,0 +1,65 @@
+# Lotus-Clock-HUD
+
+[English](README.md) | [简体中文](README_zh.md) | **繁體中文**
+
+一個多平台（Fabric、Forge、NeoForge）、跨版本的純用戶端 Minecraft 時鐘 HUD 模組。
+
+## 建置
+
+### 先決條件
+
+- **JDK 25**（專案透過 Gradle Java Toolchain 指定 Java 25；CI 環境使用 BellSoft Liberica JDK 25）
+- **Gradle**：使用儲存庫內建的 Gradle Wrapper（Linux/macOS 使用 `./gradlew`，Windows 使用 `gradlew.bat`；對應 Gradle 9.9.4）
+- **網路環境**：首次建置需連線下載 Gradle、Minecraft 及各載入器相依套件
+
+### 建置指令
+
+#### 建置所有平台
+
+```bash
+# Linux / macOS
+./gradlew build
+
+# Windows
+.\gradlew.bat build
+```
+
+#### 建置指定平台
+
+```bash
+./gradlew :fabric:build
+./gradlew :forge:build
+./gradlew :neoforge:build
+```
+
+<!--
+#### 指定目標 Minecraft 版本
+
+`target.version` 例如 `26.1`、`26.2`、`26.3`、`26.4`（`gradle.properties` 中預設為 `26.3`）：
+
+```bash
+./gradlew build -Ptarget.version=26.2
+```
+-->
+
+### 產物位置
+
+建置完成後，各平台模組主 JAR 檔案（不包含 `*-sources.jar`）位於：
+
+- **Fabric**：`fabric/build/libs/lotusclockhud-fabric-<version>.jar`
+- **Forge**：`forge/build/libs/lotusclockhud-forge-<version>.jar`
+- **NeoForge**：`neoforge/build/libs/lotusclockhud-neoforge-<version>.jar`
+
+本地建置的 `<version>` 格式為 `<yy>-SNAPSHOT`（例如 `26-SNAPSHOT`）。
+
+## 致謝與聲明
+
+本專案基於並參考了以下第三方專案（詳見 [NOTICE](../NOTICE)）：
+
+- **ClockHUD-Legacy**（MIT 授權條款）— Copyright (c) 2017 Sam Beckmann (qkninja)：參考了時鐘紋理（`gui_clock.png`）與 HUD 版面設計。
+- **ClockHUD-Fabric**（WTFPL 授權條款）— Zapic (KawaiiZapic)：參考了 Fabric 移植結構與設定設計。
+- **Twelve-Idea-Clock-HUD**（AGPL-3.0-or-later 授權條款）— Copyright (C) 2026 Twelve Idea：參考了軌道點位常數與天數提示視窗設計。
+
+## 授權條款
+
+本專案採用 **GNU 寬通用公共授權條款第 3 版或更高版本（LGPL-3.0-or-later）** 開源，完整條款請參閱 [LICENSE](../LICENSE)。
