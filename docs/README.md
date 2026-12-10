@@ -57,8 +57,8 @@ Local builds use `<yy>-SNAPSHOT` as `<version>` (e.g., `26-SNAPSHOT`).
 
 This project is based on and references the following third-party works (see [NOTICE](../NOTICE) for details):
 
-- **ClockHUD-Legacy** (MIT License) — Copyright (c) 2017 Sam Beckmann (qkninja): Referenced for clock texture (`gui_clock.png`) and HUD layout.
-- **ClockHUD-Fabric** (WTFPL) — Zapic (KawaiiZapic): Referenced for Fabric port structure and configuration design.
+- **[ClockHUD](https://github.com/samvbeckmann/ClockHUD)** (MIT License) — Copyright (c) 2017 Sam Beckmann (samvbeckmann): Referenced for clock texture (`gui_clock.png`) and HUD layout.
+- **[Clock Hud Renew](https://github.com/KawaiiZapic/ClockHUD)** (WTFPL) — Zapic (KawaiiZapic): Referenced for Fabric port structure and configuration design.
 - **Twelve-Idea-Clock-HUD** (AGPL-3.0-or-later) — Copyright (C) 2026 Twelve Idea: Referenced for track dot positioning constants and day-count announcement window design.
 
 ## License

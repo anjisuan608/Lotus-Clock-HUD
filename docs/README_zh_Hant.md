@@ -57,8 +57,8 @@
 
 本專案基於並參考了以下第三方專案（詳見 [NOTICE](../NOTICE)）：
 
-- **ClockHUD-Legacy**（MIT 授權條款）— Copyright (c) 2017 Sam Beckmann (qkninja)：參考了時鐘紋理（`gui_clock.png`）與 HUD 版面設計。
-- **ClockHUD-Fabric**（WTFPL 授權條款）— Zapic (KawaiiZapic)：參考了 Fabric 移植結構與設定設計。
+- **[ClockHUD](https://github.com/samvbeckmann/ClockHUD)**（MIT 授權條款）— Copyright (c) 2017 Sam Beckmann (samvbeckmann)：參考了時鐘紋理（`gui_clock.png`）與 HUD 版面設計。
+- **[Clock Hud Renew](https://github.com/KawaiiZapic/ClockHUD)**（WTFPL 授權條款）— Zapic (KawaiiZapic)：參考了 Fabric 移植結構與設定設計。
 - **Twelve-Idea-Clock-HUD**（AGPL-3.0-or-later 授權條款）— Copyright (C) 2026 Twelve Idea：參考了軌道點位常數與天數提示視窗設計。
 
 ## 授權條款
