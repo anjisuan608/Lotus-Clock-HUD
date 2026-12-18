@@ -16,7 +16,8 @@ import java.lang.invoke.MethodType;
  * Native client configuration screen for Lotus Clock HUD (shared across platforms).
  */
 public class LotusConfigScreen extends Screen {
-    private static final int FIELD_WIDTH = 150;
+    private static final int BUTTON_WIDTH = 220;
+    private static final int FIELD_WIDTH = 110;
     private static final int ROW_HEIGHT = 24;
     private static final int WIDGET_HEIGHT = 20;
 
@@ -50,11 +51,11 @@ public class LotusConfigScreen extends Screen {
     protected void init() {
         int centerX = this.width / 2;
         int startY = 44;
-        int buttonWidth = 220;
+        int leftX = centerX - BUTTON_WIDTH / 2;
 
         this.addRenderableWidget(
                 ClientCompat.createOnOffCycleButton(
-                        centerX - buttonWidth / 2, startY, buttonWidth, WIDGET_HEIGHT,
+                        leftX, startY, BUTTON_WIDTH, WIDGET_HEIGHT,
                         Component.translatable(ClockHUDMod.MOD_ID + ".configuration.showDayCount"),
                         this.showDayCount,
                         val -> this.showDayCount = val)
@@ -62,7 +63,7 @@ public class LotusConfigScreen extends Screen {
 
         this.addRenderableWidget(
                 ClientCompat.createOnOffCycleButton(
-                        centerX - buttonWidth / 2, startY + ROW_HEIGHT, buttonWidth, WIDGET_HEIGHT,
+                        leftX, startY + ROW_HEIGHT, BUTTON_WIDTH, WIDGET_HEIGHT,
                         Component.translatable(ClockHUDMod.MOD_ID + ".configuration.centeredClock"),
                         this.centeredClock,
                         val -> this.centeredClock = val)
@@ -70,24 +71,24 @@ public class LotusConfigScreen extends Screen {
 
         this.addRenderableWidget(
                 ClientCompat.createOnOffCycleButton(
-                        centerX - buttonWidth / 2, startY + ROW_HEIGHT * 2, buttonWidth, WIDGET_HEIGHT,
+                        leftX, startY + ROW_HEIGHT * 2, BUTTON_WIDTH, WIDGET_HEIGHT,
                         Component.translatable(ClockHUDMod.MOD_ID + ".configuration.hideInDebug"),
                         this.hideInDebug,
                         val -> this.hideInDebug = val)
         );
 
-        int fieldX = centerX + 10;
-        this.xCoordBox = new EditBox(this.font, fieldX, startY + ROW_HEIGHT * 3 + 4, FIELD_WIDTH, WIDGET_HEIGHT,
+        int fieldX = centerX + BUTTON_WIDTH / 2 - FIELD_WIDTH;
+        this.xCoordBox = new EditBox(this.font, fieldX, startY + ROW_HEIGHT * 3, FIELD_WIDTH, WIDGET_HEIGHT,
                 Component.translatable(ClockHUDMod.MOD_ID + ".configuration.xCoord"));
         this.xCoordBox.setValue(Integer.toString(HudConfig.xCoord));
         this.addRenderableWidget(this.xCoordBox);
 
-        this.yCoordBox = new EditBox(this.font, fieldX, startY + ROW_HEIGHT * 4 + 4, FIELD_WIDTH, WIDGET_HEIGHT,
+        this.yCoordBox = new EditBox(this.font, fieldX, startY + ROW_HEIGHT * 4, FIELD_WIDTH, WIDGET_HEIGHT,
                 Component.translatable(ClockHUDMod.MOD_ID + ".configuration.yCoord"));
         this.yCoordBox.setValue(Integer.toString(HudConfig.yCoord));
         this.addRenderableWidget(this.yCoordBox);
 
-        this.scaleBox = new EditBox(this.font, fieldX, startY + ROW_HEIGHT * 5 + 4, FIELD_WIDTH, WIDGET_HEIGHT,
+        this.scaleBox = new EditBox(this.font, fieldX, startY + ROW_HEIGHT * 5, FIELD_WIDTH, WIDGET_HEIGHT,
                 Component.translatable(ClockHUDMod.MOD_ID + ".configuration.scale"));
         this.scaleBox.setValue(Double.toString(HudConfig.scale));
         this.addRenderableWidget(this.scaleBox);
@@ -152,11 +153,12 @@ public class LotusConfigScreen extends Screen {
     private void renderLabels(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.centeredText(this.font, this.title, this.width / 2, 16, 0xFFFFFFFF);
 
-        int labelRightX = this.width / 2;
-        int startY = 44 + ROW_HEIGHT * 3 + 10;
-        drawRightAlignedLabel(guiGraphics, ClockHUDMod.MOD_ID + ".configuration.xCoord", labelRightX, startY);
-        drawRightAlignedLabel(guiGraphics, ClockHUDMod.MOD_ID + ".configuration.yCoord", labelRightX, startY + ROW_HEIGHT);
-        drawRightAlignedLabel(guiGraphics, ClockHUDMod.MOD_ID + ".configuration.scale", labelRightX, startY + ROW_HEIGHT * 2);
+        int labelX = this.width / 2 - BUTTON_WIDTH / 2;
+        int labelOffsetY = (WIDGET_HEIGHT - this.font.lineHeight) / 2;
+        int startY = 44 + ROW_HEIGHT * 3 + labelOffsetY;
+        drawLeftAlignedLabel(guiGraphics, ClockHUDMod.MOD_ID + ".configuration.xCoord", labelX, startY);
+        drawLeftAlignedLabel(guiGraphics, ClockHUDMod.MOD_ID + ".configuration.yCoord", labelX, startY + ROW_HEIGHT);
+        drawLeftAlignedLabel(guiGraphics, ClockHUDMod.MOD_ID + ".configuration.scale", labelX, startY + ROW_HEIGHT * 2);
     }
 
     private static MethodHandle findSuperExtract(MethodType type) {
@@ -168,10 +170,9 @@ public class LotusConfigScreen extends Screen {
         }
     }
 
-    private void drawRightAlignedLabel(GuiGraphicsExtractor guiGraphics, String key, int rightX, int y) {
+    private void drawLeftAlignedLabel(GuiGraphicsExtractor guiGraphics, String key, int leftX, int y) {
         Component label = Component.translatable(key);
-        int width = this.font.width(label);
-        guiGraphics.text(this.font, label, rightX - width, y, 0xFFE0E0E0, false);
+        guiGraphics.text(this.font, label, leftX, y, 0xFFE0E0E0, false);
     }
 
     private static int parseNonNegativeInt(String text, int fallback) {
