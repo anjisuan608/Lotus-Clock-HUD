@@ -1,11 +1,11 @@
 [versions]
-minecraft = "26.4"
-neoForge = "26.4.0.9-beta"
-neoForm = "26.4-1"
-forge = "67.0.0"
+minecraft = "26.4.1"
+neoForge = "26.4.1.0-beta"
+neoForm = "26.4.1-1"
+forge = "68.0.0"
 fabricLoader = "0.20.1"
-fabricApi = "0.169.3+26.4"
-modMenu = "22.0.0-rc.1"
+fabricApi = "0.170.0+26.4.1"
+modMenu = "22.0.0-rc.2"
 mixin = "0.8.5"
 mixinExtras = "0.3.5"
 
