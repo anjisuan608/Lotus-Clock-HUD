@@ -120,6 +120,14 @@ subprojects {
         }
 
         inputs.properties(expandProps)
+
+        from(rootProject.file('icon/icon-256x256.png')) {
+            rename { 'icon.png' }
+        }
+        from(rootProject.file('icon/icon-256x256.png')) {
+            into "assets/${mod_id}"
+            rename { 'icon.png' }
+        }
     }
 
     if (project.name != 'common') {
